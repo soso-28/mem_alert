@@ -42,9 +42,15 @@ $ ros2 launch mem_alert mem_alert.launch.py
 ```
 
 ### トピックの確認例
-別ターミナルで以下を実行すると、配信されている値を確認できます。
+別ターミナルで `setup.bash` を読み込んでから、以下を実行すると配信されている値を確認できます。
 ```bash
-$ros2 topic echo /memory_usage_percent$ ros2 topic echo /memory_level
+$ source /opt/ros/jazzy/setup.bash
+$ source ~/ros2_ws/install/setup.bash
+$ ros2 topic echo /memory_usage_percent
+```
+もう一方のトピックを確認する場合は、以下を実行します。
+```bash
+$ ros2 topic echo /memory_level
 ```
 
 ### パラメータ
