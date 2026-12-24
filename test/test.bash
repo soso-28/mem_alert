@@ -29,3 +29,12 @@ grep -q '\[CRITICAL\]' /tmp/mem_alert_crit.log || exit 1
 timeout 5 ros2 launch mem_alert mem_alert.launch.py warn_threshold:=95.0 critical_threshold:=80.0 > /tmp/mem_alert_thresh.log 2>&1
 cat /tmp/mem_alert_thresh.log
 grep -q 'warn_threshold' /tmp/mem_alert_thresh.log || exit 1
+
+# 5. サービス確認テスト
+ros2 launch mem_alert mem_alert.launch.py > /tmp/mem_alert_srv.log 2>&1 &
+pid=$!
+sleep 2
+timeout 5 ros2 service call /get_max_memory std_srvs/srv/Trigger > /tmp/mem_alert_srv_res.log 2>&1
+kill $pid 2>/dev/null || true
+cat /tmp/mem_alert_srv_res.log
+grep -q 'Max memory usage:' /tmp/mem_alert_srv_res.log || exit 1

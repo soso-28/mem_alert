@@ -2,15 +2,14 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
   <name>mem_alert</name>
-  <version>0.1.0</version>
-  <description>Monitor system memory usage and publish 3-stage alert levels (OK/WARN/CRITICAL).</description>
+  <version>0.0.0</version>
+  <description>ROS 2 package to monitor system memory usage and publish alert levels.</description>
   <maintainer email="sayetangze000@gmail.com">Soya Yuzawa</maintainer>
   <license>BSD-3-Clause</license>
 
   <exec_depend>rclpy</exec_depend>
   <exec_depend>std_msgs</exec_depend>
-  <exec_depend>launch</exec_depend>
-  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>std_srvs</exec_depend>
 
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>
