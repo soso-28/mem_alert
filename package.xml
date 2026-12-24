@@ -2,7 +2,7 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
   <name>mem_alert</name>
-  <version>0.0.0</version>
+  <version>0.1.0</version>
   <description>ROS 2 package to monitor system memory usage and publish alert levels.</description>
   <maintainer email="sayetangze000@gmail.com">Soya Yuzawa</maintainer>
   <license>BSD-3-Clause</license>
