@@ -1,0 +1,21 @@
+name: test
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ros2_ws/src/mem_alert
+
+      - name: Setup ROS 2 Jazzy
+        uses: ros-tooling/setup-ros@v0.7
+        with:
+          required-ros-distributions: jazzy
+
+      - name: Run test
+        run: |
+          ln -s "$GITHUB_WORKSPACE/ros2_ws" ~/ros2_ws
+          bash -xv ~/ros2_ws/src/mem_alert/test/test.bash ~
