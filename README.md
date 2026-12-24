@@ -10,9 +10,11 @@
 
 ## インストール
 ```bash
-$cd ~/ros2_ws/src$ git clone git@github.com:soso-28/mem_alert.git
+$ cd ~/ros2_ws/src
+$ git clone git@github.com:soso-28/mem_alert.git
 $ cd ~/ros2_ws
-$colcon build --packages-select mem_alert$ source ~/ros2_ws/install/setup.bash
+$ colcon build --packages-select mem_alert
+$ source ~/ros2_ws/install/setup.bash
 ```
 
 ## ノードとトピック
@@ -31,6 +33,20 @@ $colcon build --packages-select mem_alert$ source ~/ros2_ws/install/setup.bash
 $ ros2 launch mem_alert mem_alert.launch.py
 ```
 
+### 出力例
+```text
+[INFO] [mem_alert-1]: process started with pid [12345]
+[mem_alert-1] [INFO] [1700000000.000000000] [mem_alert]: Memory: 42.35% [OK]
+[mem_alert-1] [WARN] [1700000001.000000000] [mem_alert]: Memory: 75.10% [WARN]
+[mem_alert-1] [ERROR] [1700000002.000000000] [mem_alert]: Memory: 92.40% [CRITICAL]
+```
+
+### トピックの確認例
+別ターミナルで以下を実行すると、配信されている値を確認できます。
+```bash
+$ros2 topic echo /memory_usage_percent$ ros2 topic echo /memory_level
+```
+
 ### パラメータ
 launch 実行時に引数で変更できます。
 
@@ -47,6 +63,7 @@ $ ros2 launch mem_alert mem_alert.launch.py warn_threshold:=60.0 critical_thresh
 ```
 
 ## テスト
+`OK` / `WARN` / `CRITICAL` の3段階判定および、しきい値の異常値（`warn_threshold > critical_threshold`）時の警告動作を確認します。
 ```bash
 $ bash ~/ros2_ws/src/mem_alert/test/test.bash ~
 ```
